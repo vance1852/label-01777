@@ -116,12 +116,12 @@ public/assets/
 │   ├── birth-of-venus.jpg
 │   └── the-scream.jpg
 └── audio/            # 背景音乐
-    └── background-music.mp3
+    └── bg.mp3
 ```
 
 **素材来源说明：**
 - 画作图片：Wikipedia Commons (CC0/公共领域)
-- 背景音乐：Pixabay (CC0 免费授权)
+- 背景音乐：bg.mp3 (用户提供)
 - 3D 模型：Three.js 几何体 API 程序化生成
 - 音效：Web Audio API 合成
 
