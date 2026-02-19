@@ -1,0 +1,20 @@
+{
+  "name": "world-famous-paintings-vr",
+  "version": "1.0.0",
+  "description": "世界名画虚拟展厅 VR - 沉浸式艺术体验",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 8081",
+    "download-assets": "node scripts/download-assets.js",
+    "setup": "npm install && npm run download-assets"
+  },
+  "dependencies": {
+    "three": "^0.158.0"
+  },
+  "devDependencies": {
+    "sass": "^1.69.5",
+    "vite": "^5.0.0"
+  }
+}

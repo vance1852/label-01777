@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="世界名画虚拟展厅 - 沉浸式 VR 艺术体验">
+  <title>世界名画虚拟展厅 | Virtual Art Gallery VR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- 关键 CSS - 防止页面闪烁 -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0a12; }
+    #app { width: 100%; height: 100%; position: relative; }
+    #canvas { width: 100%; height: 100%; display: block; }
+    .hidden { display: none !important; }
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #1a1a20 0%, #0a0a12 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    #loading-screen .loading-content { text-align: center; }
+    #loading-screen .loading-logo { font-size: 72px; margin-bottom: 16px; }
+    #loading-screen .loading-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff5e6;
+      letter-spacing: 4px;
+      margin-bottom: 4px;
+    }
+    #loading-screen .loading-subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      letter-spacing: 8px;
+      color: #c9a227;
+      margin-bottom: 32px;
+    }
+    #loading-screen .loading-bar {
+      width: 280px;
+      height: 3px;
+      background: rgba(201, 162, 39, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 0 auto 16px;
+    }
+    #loading-screen .loading-progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #c9a227, #fff5e6);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+    #loading-screen .loading-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #8a8a9a;
+    }
+    #ui-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- 加载界面 -->
+    <div id="loading-screen">
+      <div class="loading-content">
+        <div class="loading-logo">🎨</div>
+        <div class="loading-title">世界名画虚拟展厅</div>
+        <div class="loading-subtitle">VIRTUAL ART GALLERY</div>
+        <div class="loading-bar">
+          <div class="loading-progress" id="loading-progress"></div>
+        </div>
+        <div class="loading-text" id="loading-text">正在初始化...</div>
+      </div>
+      <div class="stars"></div>
+    </div>
+    
+    <!-- 主界面 UI -->
+    <div id="ui-overlay" class="hidden">
+      <!-- 顶部导航 -->
+      <div class="top-bar">
+        <div class="gallery-logo">
+          <span class="logo-icon">🎨</span>
+          <span class="logo-text">世界名画虚拟展厅</span>
+        </div>
+        <div class="visitor-count">
+          <span class="visitor-icon">👤</span>
+          <span id="visitor-num">1</span> 位访客
+        </div>
+        <div class="controls-hint">
+          <span>点击画面开始漫游 | WASD 移动 | 鼠标控制视角 | 点击作品查看详情</span>
+        </div>
+      </div>
+      
+      <!-- VR 按钮 -->
+      <button id="vr-button" class="vr-button">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path fill="currentColor" d="M20.74 6H3.26C2.57 6 2 6.57 2 7.26v9.48C2 17.43 2.57 18 3.26 18h5.48c.69 0 1.26-.57 1.26-1.26V15h4v1.74c0 .69.57 1.26 1.26 1.26h5.48c.69 0 1.26-.57 1.26-1.26V7.26C22 6.57 21.43 6 20.74 6zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm10 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+        </svg>
+        <span>进入 VR 模式</span>
+      </button>
+      
+      <!-- 作品信息面板 -->
+      <div id="artwork-panel" class="artwork-panel hidden">
+        <button class="close-btn" id="close-panel">&times;</button>
+        <div class="artwork-preview" id="artwork-preview"></div>
+        <div class="artwork-info">
+          <h2 class="artwork-title" id="artwork-title">作品名称</h2>
+          <div class="artwork-meta">
+            <span class="artwork-artist" id="artwork-artist">艺术家</span>
+            <span class="artwork-year" id="artwork-year">2024</span>
+          </div>
+          <p class="artwork-desc" id="artwork-desc">作品描述...</p>
+          <div class="artwork-tags" id="artwork-tags"></div>
+        </div>
+      </div>
+      
+      <!-- 准星 -->
+      <div class="crosshair" id="crosshair">
+        <div class="crosshair-outer"></div>
+        <div class="crosshair-inner"></div>
+      </div>
+      
+      <!-- 提示信息 -->
+      <div id="toast" class="toast hidden"></div>
+      
+      <!-- 迷你地图 -->
+      <div class="minimap" id="minimap">
+        <div class="minimap-title">展厅导览</div>
+        <div class="minimap-content">
+          <div class="map-room" data-room="entrance">入口</div>
+          <div class="map-room" data-room="left">画作A区</div>
+          <div class="map-room" data-room="center">全息区</div>
+          <div class="map-room" data-room="right">画作B区</div>
+          <div class="map-room" data-room="sculpture">雕塑区</div>
+          <div class="map-player" id="map-player"></div>
+        </div>
+      </div>
+      
+      <!-- 操作帮助 -->
+      <div class="help-panel">
+        <div class="help-title">操作指南</div>
+        <div class="help-item"><span class="key">W A S D</span> 前后左右移动</div>
+        <div class="help-item"><span class="key">鼠标移动</span> 转动视角</div>
+        <div class="help-item"><span class="key">鼠标点击</span> 查看作品详情</div>
+        <div class="help-item"><span class="key">ESC</span> 退出视角控制</div>
+        <div class="help-item"><span class="key">M</span> 开关背景音乐</div>
+        <div class="help-item"><span class="key">H</span> 显示/隐藏帮助</div>
+      </div>
+      
+      <!-- 底部提示 -->
+      <div class="bottom-hint" id="bottom-hint">
+        <span>💡 点击画面进入漫游模式，按 ESC 退出</span>
+      </div>
+    </div>
+    
+    <!-- Three.js 渲染容器 -->
+    <canvas id="canvas"></canvas>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

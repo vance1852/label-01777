@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # 星际艺术馆 VR 前端
+  frontend-vr:
+    build:
+      context: ./frontend-vr
+      dockerfile: Dockerfile
+    container_name: stellar-art-gallery-vr
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  default:
+    name: stellar-art-gallery-network
