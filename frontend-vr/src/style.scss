@@ -252,7 +252,7 @@ body.simulated-vr {
 .vr-button {
   position: absolute;
   bottom: $spacing-lg;
-  left: 50%;
+  left: calc(50% - 120px);
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -281,6 +281,104 @@ body.simulated-vr {
     opacity: 0.5;
     cursor: not-allowed;
   }
+}
+
+// 导览按钮
+.tour-button {
+  position: absolute;
+  bottom: $spacing-lg;
+  left: calc(50% + 120px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  font-family: $font-title;
+  font-size: 14px;
+  font-weight: 600;
+  color: $color-text;
+  background: rgba(#1a1a20, 0.9);
+  border: 2px solid $color-purple;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 200;
+  pointer-events: auto !important;
+
+  &:hover {
+    background: rgba($color-purple, 0.2);
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 6px 30px rgba($color-purple, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// 导览进度条
+.tour-progress-bar {
+  position: absolute;
+  top: $spacing-lg;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  padding: $spacing-md;
+  background: rgba(#1a1a20, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($color-purple, 0.4);
+  border-radius: $radius-md;
+  z-index: 250;
+  pointer-events: auto !important;
+  animation: slide-down 0.3s ease;
+
+  .tour-progress-info {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-xs;
+    margin-bottom: $spacing-sm;
+    font-family: $font-title;
+    font-size: 14px;
+    color: $color-text;
+    
+    .tour-current-stop {
+      color: $color-purple;
+      font-weight: 600;
+    }
+    
+    .tour-total-stops {
+      color: $color-text-dim;
+    }
+  }
+
+  .tour-progress-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba($color-purple, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: $spacing-xs;
+  }
+
+  .tour-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $color-purple, $color-cyan);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  .tour-hint {
+    text-align: center;
+    font-size: 11px;
+    color: $color-text-dim;
+  }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
 
 // 作品信息面板
