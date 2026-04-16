@@ -283,6 +283,102 @@ body.simulated-vr {
   }
 }
 
+.tour-button {
+  position: absolute;
+  bottom: $spacing-lg;
+  left: $spacing-lg;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  font-family: $font-title;
+  font-size: 14px;
+  font-weight: 600;
+  color: $color-text;
+  background: rgba(#1a1a20, 0.9);
+  border: 2px solid $color-cyan;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 200;
+  pointer-events: auto !important;
+
+  &:hover {
+    background: rgba($color-cyan, 0.2);
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba($color-cyan, 0.3);
+  }
+
+  &.active {
+    border-color: #ef4444;
+    background: rgba(#ef4444, 0.2);
+    box-shadow: 0 6px 30px rgba(#ef4444, 0.3);
+  }
+}
+
+.tour-progress {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  padding: $spacing-md;
+  background: rgba(#1a1a20, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba($color-cyan, 0.4);
+  border-radius: $radius-md;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  z-index: 150;
+  animation: fade-in 0.3s ease;
+
+  .tour-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-sm;
+  }
+
+  .tour-stop-title {
+    font-family: $font-title;
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-warm;
+  }
+
+  .tour-stop-count {
+    font-size: 12px;
+    color: $color-cyan;
+  }
+
+  .tour-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba($color-cyan, 0.15);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: $spacing-sm;
+  }
+
+  .tour-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $color-cyan, $color-purple);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  .tour-hint {
+    font-size: 11px;
+    color: $color-text-dim;
+    text-align: center;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
 // 作品信息面板
 .artwork-panel {
   position: absolute;

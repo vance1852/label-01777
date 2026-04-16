@@ -104,6 +104,26 @@
         <span>进入 VR 模式</span>
       </button>
       
+      <!-- 开始导览按钮 -->
+      <button id="tour-button" class="tour-button">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+        </svg>
+        <span>开始导览</span>
+      </button>
+      
+      <!-- 导览进度条 -->
+      <div id="tour-progress" class="tour-progress hidden">
+        <div class="tour-progress-info">
+          <span class="tour-stop-title" id="tour-stop-title"></span>
+          <span class="tour-stop-count" id="tour-stop-count"></span>
+        </div>
+        <div class="tour-progress-bar">
+          <div class="tour-progress-fill" id="tour-progress-fill"></div>
+        </div>
+        <div class="tour-hint">按 ESC 退出导览</div>
+      </div>
+      
       <!-- 作品信息面板 -->
       <div id="artwork-panel" class="artwork-panel hidden">
         <button class="close-btn" id="close-panel">&times;</button>
