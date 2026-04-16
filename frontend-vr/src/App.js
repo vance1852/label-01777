@@ -8,6 +8,7 @@ import * as THREE from 'three'
 import { SceneManager } from './core/SceneManager.js'
 import { VRController } from './core/VRController.js'
 import { AudioManager } from './core/AudioManager.js'
+import { TourGuide } from './core/TourGuide.js'
 import { Gallery } from './objects/Gallery.js'
 import { Environment } from './objects/Environment.js'
 import { ArtworkManager } from './objects/ArtworkManager.js'
@@ -24,6 +25,7 @@ export class App {
     this.loadingScreen = null
     this.artworkPanel = null
     this.toast = null
+    this.tourGuide = null
     
     this.gallery = null
     this.environment = null
@@ -63,6 +65,15 @@ export class App {
 
       // 设置交互
       this.setupInteractions()
+
+      // 初始化导览系统
+      this.tourGuide = new TourGuide(this.sceneManager, this.artworkManager, this.artworkPanel)
+      this.tourGuide.onTourComplete = () => {
+        this.toast.show('导览结束，感谢参观！', 'success', 4000)
+      }
+      this.tourGuide.onTourExit = () => {
+        this.toast.show('已退出导览模式', 'info', 2000)
+      }
 
       // 开始渲染
       this.sceneManager.onUpdate = (delta) => this.update(delta)
@@ -157,6 +168,13 @@ export class App {
       this.artworkPanel.hide()
     })
 
+    // 导览按钮
+    document.getElementById('tour-button')?.addEventListener('click', () => {
+      if (!this.tourGuide.isActive) {
+        this.tourGuide.startTour()
+      }
+    })
+
     // 键盘快捷键
     document.addEventListener('keydown', (e) => {
       // ESC - 关闭面板
@@ -198,6 +216,7 @@ export class App {
     this.environment?.update(delta)
     this.gallery?.update(delta)
     this.artworkManager?.update(delta)
+    this.tourGuide?.update(delta)
     this.updateMinimap()
     this.updateCrosshair()
   }
